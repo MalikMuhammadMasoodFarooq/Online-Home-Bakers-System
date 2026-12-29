@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Dashboard | Cake Shop{% endblock %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Welcome to Your Dashboard, {{ current_user.username }}!</h2>
+
+        <!-- Display Customer Orders -->
+        <h3>Your Orders</h3>
+        {% if orders %}
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Cake</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Payment Method</th>
+                        <th>Payment Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.cake.name }}</td>
+                            <td>${{ order.total_price }}</td>
+                            <td>{{ order.status }}</td>
+                            <td>{{ order.payment_method }}</td>
+                            <td>{{ order.payment_status }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You have no orders yet.</p>
+        {% endif %}
+
+        <!-- Actions for the customer -->
+        <div class="mt-4 text-center">
+            <a href="{{ url_for('customer_view_cakes') }}" class="btn btn-primary">Browse Cakes</a>
+            <a href="{{ url_for('cart_management') }}" class="btn btn-warning">Manage Cart</a>
+        </div>
+    </div>
+{% endblock %}

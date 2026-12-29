@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart | Cake Shop{% endblock %}
+
+{% block content %}
+    <h2 class="text-center">Your Cart</h2>
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>{{ item.cake.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>${{ item.cake.price }}</td>
+                            <td>${{ item.cake.price * item.quantity }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Proceed to Checkout -->
+        <div class="text-center">
+            <a href="{{ url_for('checkout') }}" class="btn btn-success w-100">Proceed to Checkout</a>
+        </div>
+    {% else %}
+        <p class="text-center">Your cart is empty!</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Orders</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Cake</th>
+            <th>Size</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ order.cake.name }}</td>
+            <td>{{ order.cake.size }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.status }}</td>
+            <td>${{ order.total_price }}</td>
+            <td>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><strong>Total Orders:</strong> {{ orders | length }}</p>
+<p><strong>Total Price:</strong> ${{ orders | sum(attribute='total_price') }}</p>
+{% endblock %}

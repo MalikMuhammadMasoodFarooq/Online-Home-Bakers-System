@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Our Cakes</h2>
+<div class="row">
+    {% for cake in cakes %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ cake.name }}</h5>
+                <p class="card-text"><strong>Category:</strong> {{ cake.category }}</p>
+                <p class="card-text"><strong>Size:</strong> {{ cake.size }}</p>
+                <p class="card-text"><strong>Price:</strong> ${{ cake.price }}</p>
+                <p class="card-text">{{ cake.description }}</p>
+                <form method="POST" action="{{ url_for('cart_management') }}">
+                    <input type="hidden" name="cake_id" value="{{ cake.id }}">
+                    <div class="mb-2">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input type="number" name="quantity" class="form-control" value="1" min="1" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="customization" class="form-label">Customization Details</label>
+                        <textarea name="customization" class="form-control" rows="3" placeholder="Enter customization details"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

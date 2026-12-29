@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Orders Management{% endblock %}
+{% block content %}
+<h2>Orders Management</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Cake Name</th>
+            <th>Cake Size</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Order Date</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer.username }}</td> <!-- Assuming customer relationship -->
+            <td>{{ order.cake.name }}</td> <!-- Display Cake Name -->
+            <td>{{ order.cake.size }}</td> <!-- Display Cake Name -->
+            <td>{{ order.quantity }}</td> <!-- Display Cake Name -->
+            <!-- Display the cake size name -->
+            <td>
+                <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}">
+                    <select name="status" class="form-select">
+                        <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Approved" {% if order.status == 'Approved' %}selected{% endif %}>Approved</option>
+                        <option value="Rejected" {% if order.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                        <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary mt-2">Update</button>
+                </form>
+            </td>
+            <td>{{ order.order_date.strftime('%d %B %Y') }}</td>
+            <td>${{ order.total_price }}</td>
+            <td>
+                {% if order.status == 'Approved' %}
+                <button class="btn btn-sm btn-success" disabled>Approved</button>
+                {% elif order.status == 'Rejected' %}
+                <button class="btn btn-sm btn-danger" disabled>Rejected</button>
+                {% elif order.status == 'Completed' %}
+                <button class="btn btn-sm btn-secondary" disabled>Completed</button>
+                {% else %}
+                <button class="btn btn-sm btn-warning" disabled>Pending</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

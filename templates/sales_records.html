@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sales Records{% endblock %}
+{% block content %}
+    <h2>Sales Records</h2>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Cake Name</th>
+            <th>Total Price</th>
+            <th>Order Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for sale in sales %}
+            <tr>
+                <td>{{ sale.id }}</td>
+                <td>{{ sale.cake.name }}</td>
+                <td>${{ sale.total_price }}</td>
+                <td>{{ sale.order_date.strftime('%d %B %Y') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
